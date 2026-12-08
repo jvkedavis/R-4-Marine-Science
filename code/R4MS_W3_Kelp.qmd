@@ -4,6 +4,8 @@ author: "Jake Davis"
 format:
   html:
     embed-resources: true
+    toc: true
+    toc-location: right
 execute:
   echo: false
   warning: false

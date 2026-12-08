@@ -2199,10 +2199,22 @@ vertical-align: -.125em;
 
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="quarto-light">
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#grouped-body-mass-summary" id="toc-grouped-body-mass-summary" class="nav-link active" data-scroll-target="#grouped-body-mass-summary">Grouped body mass summary</a></li>
+  <li><a href="#body-mass-distributions" id="toc-body-mass-distributions" class="nav-link" data-scroll-target="#body-mass-distributions">Body mass distributions</a></li>
+  <li><a href="#variation-around-the-mean" id="toc-variation-around-the-mean" class="nav-link" data-scroll-target="#variation-around-the-mean">Variation around the mean</a></li>
+  <li><a href="#exported-summary-table" id="toc-exported-summary-table" class="nav-link" data-scroll-target="#exported-summary-table">Exported summary table</a></li>
+  <li><a href="#interpretation-of-results" id="toc-interpretation-of-results" class="nav-link" data-scroll-target="#interpretation-of-results">Interpretation of Results</a></li>
+  </ul>
+</nav>
+</div>
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -2225,6 +2237,8 @@ vertical-align: -.125em;
 </header>
 
 
+<section id="grouped-body-mass-summary" class="level2">
+<h2 class="anchored" data-anchor-id="grouped-body-mass-summary">Grouped body mass summary</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">|&gt;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species, island) <span class="sc">|&gt;</span></span>
@@ -2253,6 +2267,9 @@ vertical-align: -.125em;
 5 Gentoo    Biscoe          5076.      504.   123</code></pre>
 </div>
 </div>
+</section>
+<section id="body-mass-distributions" class="level2">
+<h2 class="anchored" data-anchor-id="body-mass-distributions">Body mass distributions</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">|&gt;</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g, <span class="at">fill =</span> island)) <span class="sc">+</span></span>
@@ -2280,6 +2297,9 @@ vertical-align: -.125em;
 (`stat_boxplot()`).</code></pre>
 </div>
 </div>
+</section>
+<section id="variation-around-the-mean" class="level2">
+<h2 class="anchored" data-anchor-id="variation-around-the-mean">Variation around the mean</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>mass_compare_plot <span class="ot">&lt;-</span> penguins <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species, island) <span class="sc">|&gt;</span></span>
@@ -2363,6 +2383,9 @@ vertical-align: -.125em;
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">dpi =</span> <span class="dv">300</span></span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
+<section id="exported-summary-table" class="level2">
+<h2 class="anchored" data-anchor-id="exported-summary-table">Exported summary table</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>mass_summary <span class="ot">&lt;-</span> penguins <span class="sc">|&gt;</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species, island) <span class="sc">|&gt;</span></span>
@@ -2378,8 +2401,9 @@ vertical-align: -.125em;
 <span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>(<span class="st">&quot;outputs&quot;</span>, <span class="st">&quot;tables&quot;</span>, <span class="st">&quot;R4MS_W1_penguin_summary.csv&quot;</span>)</span>
 <span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="interpretation-of-results" class="level3">
-<h3 class="anchored" data-anchor-id="interpretation-of-results">Interpretation of Results</h3>
+</section>
+<section id="interpretation-of-results" class="level2">
+<h2 class="anchored" data-anchor-id="interpretation-of-results">Interpretation of Results</h2>
 <p>The analysis examines variation in body mass among three penguin species across the Palmer Archipelago. Gentoo penguins generally have the highest mean body mass, followed by Chinstrap and Adélie penguins. This suggests that species identity is an important factor associated with differences in body mass.</p>
 <p>The boxplots illustrate variation in body mass within each species, while the summary plots provide a clearer comparison of group means. Standard deviation (SD) describes the spread of individual body masses around the mean, whereas standard error (SE) describes the precision of the estimated mean. Consequently, the SE error bars are narrower than the SD error bars.</p>
 <p>Although body mass differs among species, the plots alone do not establish whether these differences are statistically significant. Additionally, because penguin species are not equally represented across islands, differences between island groups should be interpreted cautiously.</p>

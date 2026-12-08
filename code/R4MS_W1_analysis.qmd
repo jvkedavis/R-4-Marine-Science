@@ -4,6 +4,8 @@ subtitle: "Data Wrangling and Visualization"
 format:
   html:
     embed-resources: true
+    toc: true
+    toc-location: right
 editor: visual
 ---
 
@@ -16,6 +18,8 @@ editor: visual
 source("R4MS_W1.R")
 ```
 
+## Grouped body mass summary
+
 ```{r}
 penguins |>
   group_by(species, island) |>
@@ -25,6 +29,8 @@ penguins |>
     n = sum(!is.na(body_mass_g))
   )
 ```
+
+## Body mass distributions
 
 ```{r}
 penguins |>
@@ -38,6 +44,8 @@ ggsave(
   dpi = 300
 )
 ```
+
+## Variation around the mean
 
 ```{r}
 mass_compare_plot <- penguins |>
@@ -110,6 +118,8 @@ ggsave(
 )
 ```
 
+## Exported summary table
+
 ```{r}
 mass_summary <- penguins |>
   group_by(species, island) |>
@@ -126,7 +136,7 @@ write_csv(
 )
 ```
 
-### Interpretation of Results
+## Interpretation of Results
 
 The analysis examines variation in body mass among three penguin species across the Palmer Archipelago. Gentoo penguins generally have the highest mean body mass, followed by Chinstrap and Adélie penguins. This suggests that species identity is an important factor associated with differences in body mass.
 
