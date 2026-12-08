@@ -22,7 +22,7 @@ penguins |>
   summarise(
     mean_mass_g = mean(body_mass_g, na.rm = TRUE),
     sd_mass_g = sd(body_mass_g, na.rm = TRUE),
-    n = n()
+    n = sum(!is.na(body_mass_g))
   )
 ```
 
@@ -45,7 +45,7 @@ mass_compare_plot <- penguins |>
   summarise(
     mean_mass = mean(body_mass_g, na.rm = TRUE),
     sd_mass = sd(body_mass_g, na.rm = TRUE),
-    n = n(),
+    n = sum(!is.na(body_mass_g)),
     .groups = "drop"
   ) |>
   ggplot(aes(x = species, y = mean_mass, colour = island)) +
@@ -81,7 +81,7 @@ penguins |>
   summarise(
     mean_mass = mean(body_mass_g, na.rm = TRUE),
     sd_mass = sd(body_mass_g, na.rm = TRUE),
-    n = n(),
+    n = sum(!is.na(body_mass_g)),
     se_mass = sd_mass / sqrt(n),
     .groups = "drop"
   ) |>
@@ -116,8 +116,8 @@ mass_summary <- penguins |>
   summarise(
     mean_mass = mean(body_mass_g, na.rm = TRUE),
     sd_mass = sd(body_mass_g, na.rm = TRUE),
-   n = sum(!is.na(body_mass_g)),
-se_mass = sd_mass / sqrt(n),
+    n = sum(!is.na(body_mass_g)),
+    se_mass = sd_mass / sqrt(n),
     .groups = "drop"
   )
 write_csv(

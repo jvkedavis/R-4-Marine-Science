@@ -50,9 +50,15 @@ I aggregated taxon-level observations into quadrat-level algal groups and compar
 
 ## Running the analyses
 
-The code was written in R and RStudio, with reports prepared in Quarto or R Markdown. The scripts use packages including `tidyverse`, `ggplot2`, `readxl`, `palmerpenguins`, and `here`; package requirements vary by workshop.
+To regenerate the reports from a fresh clone, install R and Quarto, then install the R packages `tidyverse`, `readxl`, `palmerpenguins`, `here`, `knitr`, and `rmarkdown`. Run the following commands from the repository root:
 
-Several scripts use `here::here()` to reference the `data/` and `outputs/` folders. For that reason, they are best run with the repository opened as an RStudio project and the existing folder structure kept intact. The source analysis documents and rendered HTML reports for all three workshops are included. GitHub may show HTML files as source code or offer them for download; download an HTML report and open it in a browser to view the formatted document.
+```sh
+quarto render code/R4MS_W1_analysis.qmd
+quarto render code/R4MS_W2_FinalEx.qmd
+quarto render code/R4MS_W3_Kelp.qmd
+```
+
+Keep the existing folder structure so `here::here()` can locate the inputs and outputs relative to the Git repository root. The HTML reports include their figures and styles. GitHub may show HTML files as source code or offer them for download; download an HTML report and open it in a browser to view the formatted document.
 
 ## About this work
 

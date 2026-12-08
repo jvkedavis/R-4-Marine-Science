@@ -231,25 +231,27 @@ But we only have 427 rows of data - doesn't seem right.. How many should we have
 
 480!!
 
-There are some days where there were zero counts of certain species at different sites. We'll need to wrangle these into a complete dataset with 480 rows, where the zero counts are explicitly represented as 0 rather than NA. This is important for our subsequent analyses and visualisations, as we want to be able to distinguish between true absences (0) and missing data (NA).
+The catch workbook has 427 records and none of the recorded counts are blank. The workshop describes a survey design of four species at four sites on 30 days. I treated unlisted species at sampled site-dates as zero catches. This assumes that the catch log omits non-detections. A missing count in an existing record remains missing.
 
 # Wrangle final dataset
 
 ```{r wrangle-final-zeros}
-catch_data_final <- 
-catch_data_final |> 
+catch_data_final <- catch_data_final |>
   complete(
-    nesting(site, date, 
-           # lat, lon, 
-            zone, mean_temp, mean_salinity, mean_turbidity),
-    scientific_name
-  ) |>
-  mutate(
-    # Convert the resulting NA counts to 0
-    count = coalesce(count, 0)
+    nesting(site, date, zone, mean_temp, mean_salinity, mean_turbidity),
+    scientific_name,
+    fill = list(count = 0),
+    explicit = FALSE
+  )
+
+catch_data_final |>
+  summarise(
+    records = n(),
+    sampled_site_dates = n_distinct(site, date),
+    zero_counts = sum(count == 0, na.rm = TRUE),
+    missing_counts = sum(is.na(count))
   )
 ```
-
 
 
 # ======== MAIN DATA WRANGLE DONE!! ========
@@ -379,12 +381,20 @@ salinity_stats
 # And plot
 
 ```{r}
+#| fig-cap: "Daily fish catches by species and zone in the Ross River estuary. Grey dots show daily counts, coloured diamonds show zone means, and error bars show ±1 standard error."
+
 fish_plot <- fish_stats |>
   ggplot(aes(x = zone, y = mean_catch, fill = scientific_name)) +
   geom_line(group = 1) +
   # add in points from master data
-  geom_point(data = catch_data_final, aes(x = zone, y = count),
-             position = position_jitter(width = 0.2), alpha = 0.2, size = 1, inherit.aes = FALSE) + 
+  geom_point(
+    data = catch_data_final,
+    aes(x = zone, y = count),
+    position = position_jitter(width = 0.2, height = 0, seed = 42),
+    alpha = 0.2,
+    size = 1,
+    inherit.aes = FALSE
+  ) +
   geom_point(position = "dodge", size = 4, pch = 23) +
   # SE pretty narrow, potentially not worth plotting but let's viewer see that included
   geom_errorbar(aes(ymin = mean_catch - sem_catch, ymax = mean_catch + sem_catch), 
