@@ -18,7 +18,7 @@ Kelp forests are important marine habitats that support biodiversity, provide fo
 
 This report examines macroalgal biomass patterns across four coastal regions of Maine, USA, using publicly available data from Yiu et al. (2025b). The original study investigated how kelp forest loss and the expansion of turf algae influence energy pathways within temperate marine food webs.
 
-The objective of this exercise is to critically evaluate the visualisation of macroalgal biomass in the published study and reconstruct an alternative figure using R and ggplot2. Particular attention is given to communicating differences in macroalgal composition across regions and improving the clarity and interpretability of the original visualisation.
+The objective of this exercise is to critically evaluate the visualization of macroalgal biomass in the published study and reconstruct an alternative figure using R and ggplot2. Particular attention is given to communicating differences in macroalgal composition across regions and improving the clarity and interpretability of the original visualization.
 
 # Original Scientific Figure
 
@@ -32,13 +32,13 @@ Figure 1 from Yiu et al. (2025b) illustrates regional differences in macroalgal 
 
 The original figure from Yiu et al. (2025b) illustrates spatial differences in macroalgal community composition across four coastal regions of Maine. Panels E and F demonstrate how total macroalgal biomass and the relative contributions of different algal groups vary geographically, highlighting differences between turf-dominated and kelp-dominated habitats.
 
-The use of stacked bars and consistent colour coding allows readers to identify broad differences in macroalgal communities. In particular, the figure effectively communicates the substantially greater contribution of kelp to total macroalgal biomass in Downeast compared with Casco Bay.
+The use of stacked bars and consistent color coding allows readers to identify broad differences in macroalgal communities. In particular, the figure effectively communicates the substantially greater contribution of kelp to total macroalgal biomass in Downeast compared with Casco Bay.
 
-### Limitations of the Original Visualisation
+### Limitations of the Original Visualization
 
 **1. Limited Representation of Variability**
 
-Panel E presents mean macroalgal biomass using stacked bars without displaying variability among sampling locations. Although the figure effectively summarises regional patterns, it does not communicate the distribution of observations or the uncertainty associated with the reported means.
+Panel E presents mean macroalgal biomass using stacked bars without displaying variability among sampling locations. Although the figure effectively summarizes regional patterns, it does not communicate the distribution of observations or the uncertainty associated with the reported means.
 
 This limits the reader's ability to evaluate whether regional differences reflect relatively consistent patterns across sampling units or are influenced by particularly high or low biomass measurements.
 
@@ -60,7 +60,7 @@ To address these limitations, two alternative visualizations were developed usin
 
 The first reconstruction separates the five macroalgal groups into individual panels, allowing regional differences in biomass to be examined independently. Individual quadrat observations are displayed alongside regional arithmetic means, providing information about the distribution and variability of biomass measurements.
 
-The second visualization focuses specifically on kelp and red turf algae. By presenting these groups in adjacent panels with a shared biomass scale, the figure highlights differences in their regional distributions. Contrasting colours, consistent with those used in the original publication, improve visual distinction while maintaining a connection to the published figure.
+The second visualization focuses specifically on kelp and red turf algae. By presenting these groups in adjacent panels with a shared biomass scale, the figure highlights differences in their regional distributions. Contrasting colors, consistent with those used in the original publication, improve visual distinction while maintaining a connection to the published figure.
 
 A logarithmic-style transformation (`log1p`) was applied to accommodate the large differences in biomass magnitude while retaining observations with zero biomass. This improves the visibility of lower biomass values, although it also makes proportional differences less immediately intuitive than on an untransformed scale.
 
@@ -102,7 +102,7 @@ After completing the combinations of sampling units and macroalgal groups, the p
 
 Regional mean biomass, standard deviation, and standard error were calculated separately for each macroalgal group. Missing biomass measurements were excluded from these calculations, while zero-biomass observations were retained.
 
-These summaries were used alongside individual quadrat observations to visualise regional differences in macroalgal biomass. The resulting figures are descriptive and do not account for the hierarchical structure of quadrats nested within sampling sites.
+These summaries were used alongside individual quadrat observations to visualize regional differences in macroalgal biomass. The resulting figures are descriptive and do not account for the hierarchical structure of quadrats nested within sampling sites.
 
 ```{r setup}
 # Load packages required for data analysis and visualisation
@@ -263,7 +263,7 @@ ggsave(
 )
 ```
 
-**Figure 1.** Regional variation in macroalgal biomass (g/m²) across Casco Bay, Midcoast, Penobscot Bay, and Downeast, Maine, based on data from Yiu et al. (2025a). Panels represent five macroalgal groups: kelp, red turf algae, other red algae, other brown algae, and green algae. Grey points represent individual 1 m² quadrat observations, while coloured points indicate regional arithmetic means. Biomass is displayed using a `log1p`-transformed vertical axis. One incomplete group-level biomass measurement was excluded from plotting.
+**Figure 1.** Regional variation in macroalgal biomass (g/m²) across Casco Bay, Midcoast, Penobscot Bay, and Downeast, Maine, based on data from Yiu et al. (2025a). Panels represent five macroalgal groups: kelp, red turf algae, other red algae, other brown algae, and green algae. Gray points represent individual 1 m² quadrat observations, while colored points indicate regional arithmetic means. Biomass is displayed using a `log1p`-transformed vertical axis. One incomplete group-level biomass measurement was excluded from plotting.
 
 ## Figure 2. Kelp and Red Turf Algae Comparison
 
@@ -345,7 +345,7 @@ ggsave(
 )
 ```
 
-**Figure 2.** Distribution of kelp and red turf algal biomass (g/m²) across four coastal regions of Maine, based on data from Yiu et al. (2025a). Grey points represent individual 1 m² quadrat observations, while colored points indicate regional arithmetic means. Biomass is displayed using a `log1p`-transformed vertical axis to accommodate differences in magnitude while retaining zero-biomass observations.
+**Figure 2.** Distribution of kelp and red turf algal biomass (g/m²) across four coastal regions of Maine, based on data from Yiu et al. (2025a). Gray points represent individual 1 m² quadrat observations, while colored points indicate regional arithmetic means. Biomass is displayed using a `log1p`-transformed vertical axis to accommodate differences in magnitude while retaining zero-biomass observations.
 
 # Discussion and Improvements
 
@@ -357,9 +357,9 @@ Red turf algae exhibited a contrasting distribution, with the highest mean bioma
 
 Importantly, the individual quadrat observations reveal substantial variation within regions, particularly for kelp. This suggests that regional means alone may not adequately represent the heterogeneity of macroalgal communities at smaller spatial scales.
 
-### Effectiveness of the Reconstructed Visualisations
+### Effectiveness of the Reconstructed Visualizations
 
-The reconstructed figures address several limitations identified in the original visualisation by Yiu et al. (2025b).
+The reconstructed figures address several limitations identified in the original visualization by Yiu et al. (2025b).
 
 Separating macroalgal groups into individual panels provides a clearer basis for comparing their regional biomass distributions. Displaying individual quadrat observations alongside arithmetic means also reveals the spread of measurements, which is not apparent in the original stacked-bar figures.
 
@@ -371,7 +371,7 @@ However, the original visualization remains effective for communicating overall 
 
 Several limitations should be considered when interpreting the reconstructed figures.
 
-First, the `log1p` transformation improves the visibility of observations across a wide range of biomass values but can make differences in absolute magnitude less intuitive. Clearly labelled axes and an explanation of the transformation are therefore important.
+First, the `log1p` transformation improves the visibility of observations across a wide range of biomass values but can make differences in absolute magnitude less intuitive. Clearly labeled axes and an explanation of the transformation are therefore important.
 
 Second, the analysis assumes that algal groups without recorded observations in a quadrat were absent and consequently assigns them zero biomass. Although this provides a consistent structure for comparison, the assumption may not fully reflect the original sampling and recording procedures.
 

@@ -117,7 +117,7 @@ head(metadata)
 glimpse(metadata)
 ```
 
-Site names are all over the place in the metadata too - will need to standardise in both of these tbls before we can combine them
+Site names are all over the place in the metadata too - will need to standardize in both of these tbls before we can combine them
 
 ### Fix site names in data and metadata and convert character to factor variables
 ```{r fix-site-names}
@@ -168,7 +168,7 @@ catch_data |>
 species_dict |>
   distinct(common_name)
 ```
-###  Standardise species (common name) variable in the catch log to match dictionary
+###  Standardize species (common name) variable in the catch log to match dictionary
 ```{r fix-species-names}
 catch_data <- catch_data |>
   mutate(
@@ -381,7 +381,7 @@ salinity_stats
 # And plot
 
 ```{r}
-#| fig-cap: "Daily fish catches by species and zone in the Ross River estuary. Grey dots show daily counts, coloured diamonds show zone means, and error bars show ±1 standard error."
+#| fig-cap: "Daily fish catches by species and zone in the Ross River estuary. Gray dots show daily counts, colored diamonds show zone means, and error bars show ±1 standard error."
 
 fish_plot <- fish_stats |>
   ggplot(aes(x = zone, y = mean_catch, fill = scientific_name)) +
